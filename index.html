@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS v5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+</head>
+
+<body>
+
+    <div class="container w-50">
+        <h2 style="width: 52%; margin-left: auto; margin-right: auto;">🏫 QUẢN LÝ TUYỂN SINH</h2>
+        <form>
+            <div class="mb-3">
+                <input type="number" placeholder="Nhập vào điểm chuẩn" class="form-control" id="InputChuan">
+            </div>
+
+            <div class="mb-3">
+                <input type="number" placeholder="Nhập vào điểm môn thứ 1" class="form-control" id="InputMon1">
+            </div>
+
+            <div class="mb-3">
+                <input type="number" placeholder="Nhập vào điểm môn thứ 2" class="form-control" id="InputMon2">
+            </div>
+
+            <div class="mb-3">
+                <input type="number" placeholder="Nhập vào điểm môn thứ 3" class="form-control" id="InputMon3">
+            </div>
+
+            <div class="input-group mb-3">
+                <select class="form-select" id="InputKhuVuc">
+                    <option selected="">Chọn khu vực</option>
+                    <option value="1">A</option>
+                    <option value="2">B</option>
+                    <option value="3">C</option>
+                    <option value="4">X (không thuộc khu vực ưu tiên)</option>
+                </select>
+            </div>
+
+            <div class="input-group mb-3">
+                <select class="form-select" id="InputDoiTuong">
+                    <option selected="">Chọn đối tượng</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">0 (không thuộc đối tượng ưu tiên)</option>
+                </select>
+            </div>
+
+            <button onclick="ketQuaXetTuyen()" id="btnDiem" type="button" class="btn btn-primary">Kết quả</button>
+        </form>
+        <p id="txtNotify" class="alert alert-primary" role="alert">
+        </p>
+    </div>
+
+    <hr>
+
+    <div class="container w-50">
+        <h2 style="width: 40%; margin-left: auto; margin-right: auto;">🔋 TÍNH TIỀN ĐIỆN</h2>
+        <form>
+            <div class="mb-3">
+                <input type="text" placeholder="Nhập vào họ tên chủ hộ" class="form-control" id="InputName">
+            </div>
+
+            <div class="mb-3">
+                <input type="number" placeholder="Nhập vào số kW tiêu thụ" class="form-control" id="InputSoDien">
+            </div>
+
+            <button onclick="tinhTienDien()" id="btnDien" type="button" class="btn btn-primary">Tính tiền
+                điện</button>
+        </form>
+        <p id="txtNotify2" class="alert alert-primary" role="alert">
+        </p>
+    </div>
+
+    <hr>
+
+    <div class="container w-50">
+        <h2 style="width:75%; margin-left: auto; margin-right: auto;">💰 TÍNH THUẾ THU NHẬP CÁ NHÂN</h2>
+        <form>
+            <div class="mb-3">
+                <input type="text" placeholder="Nhập vào Họ tên" class="form-control" id="inpName">
+            </div>
+
+            <div class="mb-3">
+                <input type="number" placeholder="Nhập vào Tổng thu nhập năm" class="form-control" id="inpThuNhap">
+            </div>
+
+            <div class="mb-3">
+                <input type="number" placeholder="Nhập vào Số người phụ thuộc" class="form-control" id="inpPhuThuoc">
+            </div>
+
+            <button onclick="tinhThue()" id="btnThue" type="button" class="btn btn-primary">Tính tiền thuế</button>
+        </form>
+        <p id="txtNotify3" class="alert alert-primary" role="alert">
+        </p>
+    </div>
+
+    <hr>
+
+    <div class="container w-50">
+        <h2 style="width:40%; margin-left: auto; margin-right: auto;">🕸️ TÍNH TIỀN CÁP</h2>
+        <form>
+            <div class="input-group mb-3">
+                <select class="form-select" id="InputLoaiKH" onchange="showConnect()">
+                    <option selected="">Chọn loại khách hàng</option>
+                    <option value="1">Nhà dân</option>
+                    <option value="2">Doanh nghiệp</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <input type="text" placeholder="Nhập vào Mã khách hàng" class="form-control" id="inpMaKH">
+            </div>
+
+            <div class="mb-3">
+                <input type="number" placeholder="Nhập vào Số kênh cao cấp" class="form-control" id="inpChannel">
+            </div>
+
+            <div class="mb-3">
+                <input type="number" placeholder="Nhập vào Số kết nối" class="form-control" id="inpConnect"
+                    style="display: none;">
+            </div>
+
+            <button onclick="tinhTienCap()" id="btnCap" type="button" class="btn btn-primary">Tính tiền cáp</button>
+        </form>
+        <p id="txtNotify4" class="alert alert-primary" role="alert">
+        </p>
+    </div>
+
+
+
+
+    <script src="./js/tinhDiemThi.js"></script>
+    <script src="./js/tinhTienDien.js"></script>
+    <script src="./js/tinhThue.js"></script>
+    <script src="./js/tinhTienCap.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
